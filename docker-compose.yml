@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: foodgo
+      POSTGRES_USER: foodgo
+      POSTGRES_PASSWORD: foodgo
+    ports: ["5432:5432"]
+    volumes: [foodgo_db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foodgo -d foodgo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://foodgo:foodgo@db:5432/foodgo
+      JWT_SECRET: ${JWT_SECRET:-local-demo-change-this-secret}
+      CORS_ORIGINS: "*"
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  foodgo_db:

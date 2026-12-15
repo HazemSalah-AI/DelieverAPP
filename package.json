@@ -1,0 +1,10 @@
+{
+  "name": "foodgo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "api": "python -m uvicorn app.main:app --reload --app-dir backend",
+    "test:api": "python -m pytest backend/tests -q",
+    "android:debug": "gradle :android:app:assembleDebug"
+  }
+}

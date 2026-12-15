@@ -1,0 +1,29 @@
+node_modules/
+client/dist/
+server/data/*.sqlite*
+*.db
+.pytest_cache/
+__pycache__/
+.gradle/
+local.properties
+.env
+.DS_Store
+
+# Local Android/Gradle output and IDE state
+build/
+.idea/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+Gradle/gradle-*-bin/
+Gradle/gradle-*-bin.zip
+
+# Local Python environments and secrets
+.venv/
+venv/
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
